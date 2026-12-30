@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101820" />
+    <title>Autoroute France Simulator 3D</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene-container" aria-label="Vue 3D de l'autoroute"></div>
+      <div id="speed-lines"></div>
+
+      <header id="topbar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <strong>AUTOROUTE FRANCE</strong>
+            <small>SIMULATOR 3D</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="connection-status" class="status-pill">SIMULATION PRÊTE</span>
+          <button id="camera-button" class="icon-button" title="Changer de caméra (C)">CAMÉRA</button>
+          <button id="pause-button" class="icon-button" title="Pause (P)">PAUSE</button>
+        </div>
+      </header>
+
+      <section id="hud" aria-label="Tableau de bord">
+        <div class="hud-block speed-block">
+          <span class="hud-label">VITESSE</span>
+          <div><span id="speed-value">0</span><span class="unit">km/h</span></div>
+          <span id="gear-value" class="gear">P</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">CARBURANT</span>
+          <div class="fuel-track"><div id="fuel-fill"></div></div>
+          <span id="fuel-value" class="hud-small">100 %</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">DISTANCE</span>
+          <strong id="distance-value">0,0 km</strong>
+        </div>
+        <div class="hud-block limit-block">
+          <span class="hud-label">LIMITATION</span>
+          <div class="speed-limit"><span>130</span></div>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">HEURE</span>
+          <strong id="time-value">08:00</strong>
+          <span id="weather-value" class="hud-small">Clair</span>
+        </div>
+        <div class="hud-block traffic-block">
+          <span class="hud-label">TRAFIC</span>
+          <strong id="traffic-value">FLUIDE</strong>
+          <span id="vehicle-count" class="hud-small">0 véhicules</span>
+        </div>
+      </section>
+
+      <aside id="map-panel" class="glass-panel">
+        <div class="panel-title"><span>CARTOGRAPHIE</span><span id="road-name">A6 · SENS NORD</span></div>
+        <canvas id="minimap" width="190" height="190"></canvas>
+        <div class="map-legend"><span class="legend-player"></span>Vous <span class="legend-accident"></span>Incident</div>
+      </aside>
+
+      <aside id="event-panel" class="glass-panel">
+        <div class="panel-title"><span>INFORMATIONS TRAFIC</span><span class="live-dot"></span></div>
+        <div id="event-feed">
+          <p><time>08:00</time> Autoroute A6 ouverte à la circulation.</p>
+        </div>
+      </aside>
+
+      <div id="controls-hint">
+        <span><kbd>W</kbd> Accélérer</span>
+        <span><kbd>S</kbd> Freiner</span>
+        <span><kbd>A</kbd><kbd>D</kbd> Diriger</span>
+        <span><kbd>C</kbd> Caméra</span>
+        <span><kbd>H</kbd> Klaxon</span>
+        <span><kbd>L</kbd> Phares</span>
+        <span><kbd>E</kbd> Faire le plein</span>
+      </div>
+
+      <div id="start-screen" class="overlay">
+        <div class="start-card">
+          <div class="start-eyebrow">SIMULATEUR DE CONDUITE · FRANCE</div>
+          <h1>AUTOROUTE<br /><span>FRANCE 3D</span></h1>
+          <p>Prenez la route. Anticipez le trafic. Réagissez aux incidents.</p>
+          <div class="start-options">
+            <label for="quality-select">QUALITÉ GRAPHIQUE</label>
+            <select id="quality-select">
+              <option value="low">Faible · Petit ordinateur</option>
+              <option value="medium" selected>Moyen · Recommandé</option>
+              <option value="high">Élevée · Plénitude visuelle</option>
+            </select>
+          </div>
+          <button id="start-button" class="primary-button">DÉMARRER LA CONDUITE <span>→</span></button>
+          <div class="start-meta"><span>Three.js / WebGL</span><span>Firefox & Chrome</span><span>Audio génératif</span></div>
+        </div>
+      </div>
+
+      <div id="pause-screen" class="overlay hidden">
+        <div class="pause-card">
+          <span class="start-eyebrow">SIMULATION EN PAUSE</span>
+          <h2>PAUSE</h2>
+          <button id="resume-button" class="primary-button">REPRENDRE <span>→</span></button>
+          <button id="restart-button" class="secondary-button">RÉINITIALISER LE TRAJET</button>
+        </div>
+      </div>
+
+      <div id="loading-error" class="overlay hidden">
+        <div class="pause-card">
+          <h2>WEBGL INDISPONIBLE</h2>
+          <p id="error-message">Activez l'accélération matérielle de votre navigateur.</p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
