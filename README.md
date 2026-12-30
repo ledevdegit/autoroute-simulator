@@ -50,4 +50,6 @@ npm run check
 npm run build
 ```
 
+Consulter le [rapport de vérification et les scénarios navigateur](docs/VERIFICATION.md).
+
 Les modèles sont des constructions procédurales détaillées plutôt que des assets photoréalistes externes. Le prototype privilégie une scène réellement interactive et une architecture extensible.
